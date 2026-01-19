@@ -1,0 +1,396 @@
+/* ================= GLOBAL BACKGROUND ================= */
+
+.press-page {
+  background:
+        /* vignette / gelap di pinggir */ radial-gradient(
+      circle at 50% 50%,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.35) 70%,
+      rgba(0, 0, 0, 0.65) 100%
+    ),
+    /* glow merah kiri */
+      radial-gradient(
+        900px 520px at 12% 46%,
+        rgba(255, 50, 50, 0.55) 0%,
+        rgba(255, 50, 50, 0) 62%
+      ),
+    /* glow merah-oranye tengah */
+      radial-gradient(
+        880px 520px at 55% 40%,
+        rgba(255, 40, 40, 0.38) 0%,
+        rgba(255, 40, 40, 0) 66%
+      ),
+    /* glow merah bawah */
+      radial-gradient(
+        900px 560px at 62% 92%,
+        rgba(255, 50, 50, 0.55) 0%,
+        rgba(255, 50, 50, 0) 60%
+      ),
+    /* glow gelap kanan */
+      radial-gradient(
+        720px 520px at 88% 54%,
+        rgba(80, 0, 0, 0.35) 0%,
+        rgba(80, 0, 0, 0) 70%
+      ),
+    /* base merah gelap */
+      linear-gradient(180deg, #4a0000 0%, #2b0000 45%, #400000 100%) !important;
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  color: #f9fafb;
+}
+
+/* ================= HERO SECTION ================= */
+
+.press-hero {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.press-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(0, 0, 0, 0.7) 70%
+    ),
+    linear-gradient(135deg, rgba(140, 16, 7, 0.9), rgba(40, 0, 0, 0.9));
+  mix-blend-mode: multiply;
+}
+
+.press-hero-overlay {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #f9fafb;
+  padding: 2rem 1rem;
+}
+
+.press-hero-kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fecaca;
+  margin: 0 0 0.75rem 0;
+}
+
+.press-hero-title {
+  font-size: 3.25rem;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  font-weight: 800;
+  margin: 0 0 0.75rem 0;
+}
+
+.press-hero-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  max-width: 520px;
+  margin-inline: auto;
+  opacity: 0.85;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.press-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3.2rem 1.5rem 4.5rem 1.5rem;
+}
+
+.press-content {
+  width: 100%;
+}
+
+/* ================= SEARCH BAR ================= */
+
+.search-container {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2.3rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 16px 40px -28px rgba(15, 23, 42, 1);
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.95rem 1.4rem 0.95rem 1.5rem;
+  font-size: 0.9rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #e5e7eb;
+  transition: all 0.25s ease;
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.search-input:focus {
+  background: rgba(15, 23, 42, 1);
+  box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.7);
+}
+
+.search-button {
+  padding: 0.95rem 1.5rem;
+  background: linear-gradient(135deg, #f97373, #ef4444);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-button:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 10px 22px -12px rgba(248, 113, 113, 0.8);
+}
+
+/* ================= GRID ================= */
+
+.press-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.9rem;
+}
+
+/* Samakan tinggi semua kartu */
+.add-press-box,
+.press-card {
+  height: 260px;
+}
+
+/* ========== ADD PRESS CARD ========== */
+
+.add-press-box {
+  width: 100%;
+  border-radius: 1.4rem;
+  background: radial-gradient(
+      circle at 0% 0%,
+      rgba(254, 202, 202, 0.9),
+      transparent 60%
+    ),
+    linear-gradient(145deg, #fee2e2, #fecaca);
+  box-shadow: 0 20px 55px -26px rgba(15, 23, 42, 0.9);
+  border: 1px dashed rgba(220, 38, 38, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease, background 0.25s ease;
+}
+
+.add-press-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 65px -32px rgba(15, 23, 42, 0.95);
+  border-color: rgba(248, 113, 113, 0.95);
+}
+
+.add-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: center;
+  padding: 1.2rem 1.4rem;
+}
+
+.add-icon {
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: #b91c1c;
+  line-height: 1;
+}
+
+.add-text-block {
+  max-width: 260px;
+}
+
+.add-title {
+  margin: 0 0 0.3rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #7f1d1d;
+}
+
+.add-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #4b5563;
+}
+
+/* ========== PRESS CARD ========== */
+
+.press-card {
+  border-radius: 1.4rem;
+  background: radial-gradient(
+      circle at 100% 0%,
+      rgba(254, 202, 202, 0.7),
+      transparent 60%
+    ),
+    #fef2f2;
+  box-shadow: 0 18px 45px -26px rgba(15, 23, 42, 0.85);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.press-card-image-wrapper {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+}
+
+.press-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.press-card:hover .press-card-image {
+  transform: scale(1.05);
+}
+
+.press-card-body {
+  padding: 1.05rem 1.25rem 1.1rem 1.25rem;
+}
+
+/* tag merah */
+.press-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f97373, #ef4444);
+  color: #f9fafb;
+  margin-bottom: 0.55rem;
+}
+
+.press-card-title {
+  margin: 0 0 0.4rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.press-card-date {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #6b7280;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1024px) {
+  .press-hero {
+    height: 280px;
+  }
+
+  .press-hero-title {
+    font-size: 2.6rem;
+    letter-spacing: 0.3em;
+  }
+
+  .press-main {
+    padding: 2.9rem 1.75rem 3.6rem 1.75rem;
+  }
+
+  .press-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .press-hero {
+    height: 240px;
+  }
+
+  .press-hero-title {
+    font-size: 2rem;
+    letter-spacing: 0.25em;
+  }
+
+  .press-hero-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .press-main {
+    padding: 2.5rem 1.4rem 3.2rem 1.4rem;
+  }
+
+  .press-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+
+  .add-press-box,
+  .press-card {
+    height: 240px;
+  }
+
+  .press-card-image-wrapper {
+    height: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .press-hero {
+    height: 220px;
+  }
+
+  .press-hero-title {
+    font-size: 1.7rem;
+    letter-spacing: 0.22em;
+  }
+
+  .press-main {
+    padding: 2.2rem 1rem 2.8rem 1rem;
+  }
+
+  .press-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-press-box,
+  .press-card {
+    height: 230px;
+    border-radius: 1.1rem;
+  }
+
+  .press-card-image-wrapper {
+    height: 140px;
+  }
+}
+
+@media (max-width: 375px) {
+  .press-main {
+    padding-inline: 0.85rem;
+  }
+
+  .add-press-box,
+  .press-card {
+    height: 220px;
+  }
+}
